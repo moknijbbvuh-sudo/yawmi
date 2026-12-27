@@ -14,6 +14,12 @@ jobs:
           for f in *.zip; do
             if [ -f "$f" ]; then unzip -o -q "$f" -d .; fi
           done
+      - name: Add Firebase config
+        run: |
+          if [ -f app/google-services.json ]; then
+            mkdir -p Yawmi/app
+            cp app/google-services.json Yawmi/app/google-services.json
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,7 +29,7 @@ jobs:
           gradle-version: "8.9"
       - name: Build debug APK
         run: |
-          if [ -d Yawmi ]; then cd Yawmi; fi
+          cd Yawmi
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
